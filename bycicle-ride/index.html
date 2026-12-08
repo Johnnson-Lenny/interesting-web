@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕骑自行车 · Coastal Pelican Bicycle Ride</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>🦩 鹈鹕骑自行车</h1>
+        <span class="subtitle">海滨大道动态逆运动学矢量演示</span>
+      </div>
+      <div class="stats-strip" aria-label="骑行仪表盘">
+        <div class="stat-pill">
+          <span class="label">时速</span>
+          <span class="value" id="stat-speed">18.0 km/h</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">踏频</span>
+          <span class="value" id="stat-rpm">68 RPM</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">里程</span>
+          <span class="value" id="stat-dist">0 m</span>
+        </div>
+        <div class="stat-pill fish">
+          <span class="label">小鱼</span>
+          <span class="value" id="stat-fish">0 条</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage-card" id="stage-card" title="点击天空任意位置即可给鹈鹕投喂小鱼">
+      <svg
+        id="scene-svg"
+        viewBox="0 0 1200 680"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="一只鹈鹕正沿着海滨大道骑着复古青绿色自行车"
+      ></svg>
+      <div class="stage-hint">💡 点击画布投喂小鱼 · 鹈鹕会张开大喉囊接住！</div>
+      <div class="mode-badge" id="mode-badge">巡航骑行</div>
+    </section>
+
+    <section class="controls-dock" aria-label="互动控制面板">
+      <div class="speed-control">
+        <label for="speed-slider">骑行速度</label>
+        <input id="speed-slider" type="range" min="0" max="42" step="1" value="18" />
+        <span class="speed-readout" id="speed-slider-val">18 km/h</span>
+      </div>
+
+      <div class="control-group">
+        <button class="btn primary" id="btn-fish" type="button">🐟 投喂小鱼</button>
+        <button class="btn" id="btn-bell" type="button">🔔 按铃</button>
+        <button class="btn" id="btn-hop" type="button">⬆️ 跳跃</button>
+        <button class="btn" id="btn-wheelie" type="button">🚲 翘头杂技</button>
+      </div>
+
+      <div class="control-group">
+        <div class="segmented" role="group" aria-label="天色时段">
+          <button class="seg-btn active" data-theme="day" type="button">☀️ 晴日</button>
+          <button class="seg-btn" data-theme="sunset" type="button">🌅 日落</button>
+          <button class="seg-btn" data-theme="night" type="button">🌙 星夜</button>
+        </div>
+        <button class="btn active" id="btn-sound" type="button" title="切换音效">🔊 音效</button>
+        <button class="btn" id="btn-export" type="button" title="导出当前画面为 SVG 矢量图">💾 导出 SVG</button>
+      </div>
+    </section>
+
+    <footer class="shortcut-bar">
+      <span><kbd>→</kbd> / <kbd>D</kbd> 加速踩踏</span>
+      <span><kbd>←</kbd> / <kbd>A</kbd> 滑行减速</span>
+      <span><kbd>Space</kbd> 兔跳</span>
+      <span><kbd>W</kbd> 翘头杂技</span>
+      <span><kbd>F</kbd> 投喂小鱼</span>
+      <span><kbd>B</kbd> 叮铃车铃</span>
+      <span><kbd>T</kbd> 切换天色</span>
+    </footer>
+  </main>
+
+  <script src="src/kinematics.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/scene.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
